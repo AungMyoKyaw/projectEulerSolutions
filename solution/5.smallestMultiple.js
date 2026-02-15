@@ -1,34 +1,30 @@
 /**
- * smallestMultiple function calculate smallest Number divided by given range
- * @param  {Number} start start Number
- * @param  {Number} end   end Number
- * @return {Number}       smallest Number divisible by given range
+ * Calculate the smallest number divisible by all numbers in a given range
+ * @param {number} start - Start number of the range
+ * @param {number} end - End number of the range
+ * @returns {number} Smallest number divisible by all numbers in the range
  */
 const smallestMultiple = (start, end) => {
-  let smallestMultiple = start;
+  let result = start;
   for (let i = start + 1; i <= end; i++) {
-    smallestMultiple = (smallestMultiple * i) / gcd(smallestMultiple, i);
+    result = (result * i) / gcd(result, i);
   }
-  return smallestMultiple;
+  return result;
 };
 
 /**
- * Greatest Common Divisor
- * @param  {Number} x 	Number
- * @param  {Number} y 	Number
- * @return {Number}   	The Greatest Common Divisor
+ * Calculate the Greatest Common Divisor using Euclidean algorithm
+ * @param {number} x - First number
+ * @param {number} y - Second number
+ * @returns {number} The Greatest Common Divisor
  */
 function gcd(x, y) {
-  //num/denom
-  let numerator = y;
-  let denominator = x;
-  let temp = 1;
-  while (denominator) {
-    temp = denominator;
-    denominator = numerator % denominator;
-    numerator = temp;
+  while (y !== 0) {
+    const temp = y;
+    y = x % y;
+    x = temp;
   }
-  return numerator;
+  return x;
 }
 
 module.exports = smallestMultiple;

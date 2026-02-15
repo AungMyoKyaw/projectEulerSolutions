@@ -1,30 +1,29 @@
 /**
- * The difference between the sum of the square of numbers and
- * the square of the sum.
- * @param  {Number} number The max number
- * @return {Number}        sumSquareDifference
+ * Calculate the difference between the sum of squares and the square of the sum
+ * @param {number} number - The max number
+ * @returns {number} The sum square difference
  */
-const sumSquareDifference = number => {
-  let squareOfSum = Math.pow(sumOfArithmeticSeries(1, 1, number), 2);
-  let sumOfSquare = sumOfSquareOfNumbers(number);
+const sumSquareDifference = (number) => {
+  const squareOfSum = Math.pow(sumOfArithmeticSeries(1, 1, number), 2);
+  const sumOfSquare = sumOfSquareOfNumbers(number);
   return squareOfSum - sumOfSquare;
 };
 
 /**
- * sumOfArithmeticSeries
- * @param  {Number} a the first term
- * @param  {Number} d the common difference
- * @param  {Number} n number of terms
- * @return {Number}   sumOfArithmeticSeries
+ * Calculate the sum of an arithmetic series
+ * @param {number} a - The first term
+ * @param {number} d - The common difference
+ * @param {number} n - Number of terms
+ * @returns {number} Sum of the arithmetic series
  */
 function sumOfArithmeticSeries(a, d, n) {
   return (n / 2) * (2 * a + (n - 1) * d);
 }
 
 /**
- * sumOfSquareOfNumbers
- * @param  {Number} n number of terms
- * @return {Number}   sumOfSquareOfNumbers
+ * Calculate the sum of squares of first n natural numbers
+ * @param {number} n - Number of terms
+ * @returns {number} Sum of squares
  */
 function sumOfSquareOfNumbers(n) {
   return (n * (n + 1) * (2 * n + 1)) / 6;

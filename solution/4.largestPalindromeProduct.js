@@ -1,15 +1,23 @@
-const largestPalindromeProduct = digit => {
-  let start = 1;
-  let end = Number(`1e${digit}`) - 1;
-  let palindrome = [];
+/**
+ * Find the largest palindrome made from the product of two n-digit numbers
+ * @param {number} digit - Number of digits
+ * @returns {number} Largest palindrome product
+ */
+const largestPalindromeProduct = (digit) => {
+  const start = 1;
+  const end = Number(`1e${digit}`) - 1;
+  const palindromes = [];
+
   for (let i = start; i <= end; i++) {
     for (let j = start; j <= end; j++) {
-      let product = i * j;
-      let palindromeRegex = /\b(\d)(\d?)(\d?).?\3\2\1\b/gi;
-      palindromeRegex.test(product) && palindrome.push(product);
+      const product = i * j;
+      const productStr = String(product);
+      if (productStr === productStr.split('').reverse().join('')) {
+        palindromes.push(product);
+      }
     }
   }
-  return Math.max(...palindrome);
+  return Math.max(...palindromes);
 };
 
 module.exports = largestPalindromeProduct;
