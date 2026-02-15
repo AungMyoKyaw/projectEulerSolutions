@@ -1,23 +1,23 @@
 /**
- * sum of even fibonacci numbers
- * @param  {Number} number the last number must be less than given number
- * @return {Number}        sum of even fibonacci number
+ * Sum of even Fibonacci numbers
+ * @param {number} number - The last Fibonacci number must be less than given number
+ * @returns {number} Sum of even Fibonacci numbers
  */
-const evenfibonacciNumbers = number => {
-  let fibonacciSequence = [1, 1];
+const evenfibonacciNumbers = (number) => {
+  let sum = 0;
+  let a = 1;
+  let b = 1;
 
-  do {
-    fibonacciSequence.unshift(fibonacciSequence[0] + fibonacciSequence[1]);
-  } while (fibonacciSequence[0] < number);
+  while (b < number) {
+    if (b % 2 === 0) {
+      sum += b;
+    }
+    const next = a + b;
+    a = b;
+    b = next;
+  }
 
-  fibonacciSequence[0] > number && fibonacciSequence.shift();
-
-  return fibonacciSequence.reduce((cur, prev) => {
-    let x, y;
-    !(cur % 2) ? (x = cur) : (x = 0);
-    !(prev % 2) ? (y = prev) : (y = 0);
-    return x + y;
-  }, 0);
+  return sum;
 };
 
 module.exports = evenfibonacciNumbers;

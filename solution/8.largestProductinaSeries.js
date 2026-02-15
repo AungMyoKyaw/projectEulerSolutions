@@ -1,10 +1,10 @@
 /**
- * largestProductinaSeries
- * @param  {[type]} number [description]
- * @return {[type]}        [description]
+ * Find the largest product of adjacent digits in a series
+ * @param {number} number - Number of adjacent digits to multiply
+ * @returns {number} The largest product found
  */
-const largestProductinaSeries = number => {
-  let thousandDigits = [
+const largestProductinaSeries = (number) => {
+  const thousandDigits = [
     7,
     3,
     1,
@@ -1006,21 +1006,12 @@ const largestProductinaSeries = number => {
     5,
     0
   ];
-  let numberOfDigits = thousandDigits.length;
-  let currentIndex = 0;
-  let productOfAdjDigits = [];
+  const numberOfDigits = thousandDigits.length;
+  const productOfAdjDigits = [];
 
-  while (currentIndex <= numberOfDigits - number) {
-    let currentAdj = thousandDigits.slice(currentIndex, currentIndex + number);
-    let isAdjDigits = false;
-
-    productOfAdjDigits.push(
-      currentAdj.reduce((prev, cur) => {
-        return prev * cur;
-      })
-    );
-
-    currentIndex++;
+  for (let currentIndex = 0; currentIndex <= numberOfDigits - number; currentIndex++) {
+    const currentAdj = thousandDigits.slice(currentIndex, currentIndex + number);
+    productOfAdjDigits.push(currentAdj.reduce((prev, cur) => prev * cur, 1));
   }
 
   return Math.max(...productOfAdjDigits);
